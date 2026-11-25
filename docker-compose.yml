@@ -1,0 +1,34 @@
+# Floci（ローカル AWS エミュレータ）
+# 参考: https://floci.io/floci/configuration/docker-compose/
+#
+# 起動:  docker compose up -d    （または make up）
+# 停止:  docker compose down -v  （または make down）※ デフォルトは状態が全部消える
+
+services:
+  floci:
+    # 慣れてきたら latest ではなくバージョンを固定すると、CI の結果が安定する
+    image: floci/floci:latest
+    container_name: floci
+    ports:
+      - "4566:4566"
+    environment:
+      FLOCI_DEFAULT_REGION: us-east-1
+
+      # IAM ポリシーを実際に評価させる（デフォルト false = 全リクエスト許可）。
+      # 最小権限の練習をするときに true にする。最初は false のままで OK。
+      # FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED: "true"
+
+      # 状態を残したいとき（デフォルトは memory = 停止で全消去。CI 的にはこれが正解）
+      # FLOCI_STORAGE_MODE: persistent
+      # FLOCI_STORAGE_PERSISTENT_PATH: /app/data
+
+    # volumes:
+    #   - floci-data:/app/data
+    #
+    #   # Lambda / ECS / RDS などを使うときだけ有効化する。
+    #   # Docker ソケットを渡す = Floci にホストの Docker を操作する権限を渡す、という意味。
+    #   # S3 / DynamoDB / IAM だけなら不要なので、最初は渡さない。
+    #   - /var/run/docker.sock:/var/run/docker.sock
+
+# volumes:
+#   floci-data:

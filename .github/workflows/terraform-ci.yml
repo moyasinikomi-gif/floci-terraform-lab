@@ -1,0 +1,59 @@
+# push / PR のたびに、Floci 上で Terraform を plan → apply → テスト → destroy する。
+# 本物の AWS には一切つながないので、認証情報（Secrets）の登録は不要。
+#
+# Floci を「サービスコンテナ」として起動する方式は公式サイトの例に沿っている:
+#   https://www.floci.io/
+
+name: terraform-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  terraform:
+    name: Terraform on Floci
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      floci:
+        image: floci/floci:latest
+        ports:
+          - 4566:4566
+
+    env:
+      AWS_ENDPOINT_URL: http://localhost:4566
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_DEFAULT_REGION: us-east-1
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          # スクリプトで `terraform output -raw` を使うのでラッパーは無効にする
+          terraform_wrapper: false
+
+      - name: Show tool versions
+        run: |
+          terraform version
+          aws --version
+
+      - name: Wait for Floci
+        run: make wait
+
+      - name: Terraform pipeline (init / fmt / validate / plan / apply / test / destroy)
+        run: make pipeline
