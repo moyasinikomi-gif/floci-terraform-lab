@@ -22,3 +22,13 @@ output "policy_arn" {
   description = "タスクロールに付けたカスタマー管理ポリシーの ARN"
   value       = aws_iam_policy.app_task.arn
 }
+
+output "bucket_arn" {
+  description = "アプリ用 S3 バケットの ARN"
+  value       = aws_s3_bucket.app.arn
+}
+
+output "table_arn" {
+  description = "DynamoDB テーブルの ARN"
+  value       = aws_dynamodb_table.items.arn
+}
