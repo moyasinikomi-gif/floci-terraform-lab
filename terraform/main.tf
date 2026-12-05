@@ -10,7 +10,8 @@ data "aws_caller_identity" "current" {}
 
 locals {
   account_id  = data.aws_caller_identity.current.account_id
-  bucket_name = "${var.project}-app-data-${local.account_id}"
+  name_prefix = "${var.project}-${var.env}"
+  bucket_name = "${local.name_prefix}-app-data-${local.account_id}"
   s3_prefix   = "data"
 }
 
@@ -57,7 +58,7 @@ resource "aws_s3_bucket_public_access_block" "app" {
 # -----------------------------------------------------------------------------
 
 resource "aws_dynamodb_table" "items" {
-  name         = "${var.project}-items"
+  name         = "${local.name_prefix}-items"
   billing_mode = "PAY_PER_REQUEST"
   hash_key     = "id"
 
@@ -92,7 +93,7 @@ data "aws_iam_policy_document" "ecs_tasks_assume" {
 }
 
 resource "aws_iam_role" "app_task" {
-  name               = "${var.project}-app-task-role"
+  name               = "${local.name_prefix}-app-task-role"
   assume_role_policy = data.aws_iam_policy_document.ecs_tasks_assume.json
 }
 
@@ -151,7 +152,7 @@ data "aws_iam_policy_document" "app_task" {
 }
 
 resource "aws_iam_policy" "app_task" {
-  name = "${var.project}-app-task-policy"
+  name = "${local.name_prefix}-app-task-policy"
 
   # IAM の description は ASCII 程度の文字しか使えない（日本語は本物の AWS でエラー）
   description = "App task: S3 prefix and one DynamoDB table only"

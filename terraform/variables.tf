@@ -21,3 +21,14 @@ variable "project" {
   type        = string
   default     = "lab"
 }
+
+variable "env" {
+  description = "環境名（devまたはprd）"
+  type        = string
+  default     = "dev"
+
+  validation {
+    condition     = contains(["dev", "prd"], var.env)
+    error_message = "env は dev か prd を指定してください。"
+  }
+}
