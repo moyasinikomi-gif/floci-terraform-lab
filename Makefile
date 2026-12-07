@@ -68,3 +68,9 @@ ci: clean up wait ## Floci 起動からパイプライン、停止までを丸�
 	@$(MAKE) --no-print-directory pipeline; status=$$?; \
 		$(MAKE) --no-print-directory down clean; \
 		exit $$status
+
+.PHONY: practice-check
+practice-check: ## practice/のfmtとvalidateをチェック
+	terraform -chdir=practice init -input=false -backend=false
+	terraform -chdir=practice fmt -check
+	terraform -chdir=practice validate
