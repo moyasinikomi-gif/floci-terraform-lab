@@ -1,9 +1,13 @@
-resource "aws_s3_bucket" "practice" {
-  bucket        = var.bucket_name
+module "app_bucket" {
+  source        = "./modules/s3"
+  bucket_name   = var.bucket_name
   force_destroy = true
-
   tags = {
     Name        = var.bucket_name
     Environment = "Dev"
   }
+}
+moved {
+  from = aws_s3_bucket.practice
+  to   = module.app_bucket.aws_s3_bucket.this
 }

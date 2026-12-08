@@ -72,5 +72,5 @@ ci: clean up wait ## Floci 起動からパイプライン、停止までを丸�
 .PHONY: practice-check
 practice-check: ## practice/のfmtとvalidateをチェック
 	terraform -chdir=practice init -input=false -backend=false
-	terraform -chdir=practice fmt -check
+	terraform -chdir=practice fmt -check -recursive
 	terraform -chdir=practice validate
