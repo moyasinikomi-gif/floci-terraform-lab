@@ -5,5 +5,6 @@
 tfplan
 crash.log
 *.tfvars
-
+# モジュール（部品）のフォルダには lock ファイルを置かない
+**/modules/**/.terraform.lock.hcl
 # .terraform.lock.hcl はコミットする（プロバイダのバージョン固定のため）
