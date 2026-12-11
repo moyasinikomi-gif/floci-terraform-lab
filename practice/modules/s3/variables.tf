@@ -19,3 +19,11 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "settings" {
+  type = object({
+    force_destroy = optional(bool, false)
+    versioning    = optional(bool, false)
+  })
+  default = {}
+}
