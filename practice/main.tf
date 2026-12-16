@@ -1,7 +1,9 @@
 module "app_bucket" {
-  source        = "./modules/s3"
-  bucket_name   = var.bucket_name
-  force_destroy = true
+  source      = "./modules/s3"
+  bucket_name = var.bucket_name
+  settings = {
+    force_destroy = true
+  }
   tags = {
     Name        = var.bucket_name
     Environment = "Dev"
