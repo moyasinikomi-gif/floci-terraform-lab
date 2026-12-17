@@ -8,12 +8,6 @@ variable "bucket_name" {
   }
 }
 
-variable "force_destroy" {
-  description = "中身ごと削除できるようにするか"
-  type        = bool
-  default     = false #削除時にtrueに変更すると削除される
-}
-
 variable "tags" {
   description = "バケットに付けるタグ"
   type        = map(string)
