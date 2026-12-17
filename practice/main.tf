@@ -3,6 +3,7 @@ module "app_bucket" {
   bucket_name = var.bucket_name
   settings = {
     force_destroy = true
+    versioning    = true
   }
   tags = {
     Name        = var.bucket_name
