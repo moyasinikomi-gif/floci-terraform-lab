@@ -8,6 +8,7 @@ module "app_bucket" {
   tags = {
     Name        = var.bucket_name
     Environment = "Dev"
+    Owner       = "moyasi"
   }
 }
 moved {
